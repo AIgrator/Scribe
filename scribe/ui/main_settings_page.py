@@ -3,6 +3,7 @@ import logging
 
 from PyQt5.QtGui import QColor
 from PyQt5.QtWidgets import (
+    QCheckBox,
     QColorDialog,
     QComboBox,
     QFormLayout,
@@ -16,6 +17,7 @@ from PyQt5.QtWidgets import (
 )
 
 from .mode_control_widget import ModeControlWidget
+from .styles import HINT_LABEL_STYLE
 
 logger = logging.getLogger(__name__)
 
@@ -107,6 +109,40 @@ class MainSettingsPageWidget(QWidget):
             self.settings.get('auto_stop_timeout', 0), save=False)
 
         layout.addRow(self.mode_buttons_group)
+
+        # Start/stop feedback. The tray icon is hidden behind an auto-hidden
+        # taskbar, so a sound or a notification is often the only sign that
+        # recording really stopped.
+        feedback_group = QGroupBox(
+            self.texts.get('feedback_group', 'Recording feedback'))
+        feedback_layout = QVBoxLayout(feedback_group)
+
+        self.feedback_sound_checkbox = QCheckBox(
+            self.texts.get(
+                'feedback_sound',
+                'Play a sound when recording starts and stops'))
+        self.feedback_sound_checkbox.setChecked(
+            bool(self.settings.get('feedback_sound', True)))
+        feedback_layout.addWidget(self.feedback_sound_checkbox)
+
+        self.feedback_notifications_checkbox = QCheckBox(
+            self.texts.get(
+                'feedback_notifications',
+                'Show tray notifications when recording starts and stops'))
+        self.feedback_notifications_checkbox.setChecked(
+            bool(self.settings.get('feedback_notifications', True)))
+        feedback_layout.addWidget(self.feedback_notifications_checkbox)
+
+        feedback_hint = QLabel(
+            self.texts.get(
+                'feedback_hint',
+                'The sound and the notification make it clear whether recording '
+                'is on, even when the tray icon is hidden.'))
+        feedback_hint.setWordWrap(True)
+        feedback_hint.setStyleSheet(HINT_LABEL_STYLE)
+        feedback_layout.addWidget(feedback_hint)
+
+        layout.addRow(feedback_group)
 
         # Connect to the controller reloaded signal to keep the widget in sync
         if self.tray_app and hasattr(self.tray_app, 'controller_reloaded'):
@@ -254,3 +290,9 @@ class MainSettingsPageWidget(QWidget):
             tray_color[key] = rgb
             self.settings_manager.set('tray_color', tray_color)
             btn.setStyleSheet(f"background: {color.name()};")
+
+    def get_feedback_sound(self):
+        return self.feedback_sound_checkbox.isChecked()
+
+    def get_feedback_notifications(self):
+        return self.feedback_notifications_checkbox.isChecked()

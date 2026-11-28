@@ -8,6 +8,7 @@ from PyQt5.QtCore import QObject, pyqtSignal
 from PyQt5.QtWidgets import QApplication, QMessageBox
 
 from scribe.controller_loader import ControllerLoader
+from scribe.feedback import Feedback
 from scribe.hotkey_manager import HotkeyManager
 from scribe.model_manager import ModelManager
 from scribe.tray_app import TrayApp
@@ -61,6 +62,9 @@ class Application(QObject):
         # The TrayApp is now a component owned by the Application
         self.tray_app = TrayApp(self)
         self.tray_app.update_tray_ui()
+
+        # Sound and tray notifications for start/stop, both optional.
+        self.feedback = Feedback(self.settings_manager, self.tray_app)
 
         # Load the controller asynchronously
         self.load_controller_async(self.model_path, self.inserter_type)
@@ -179,6 +183,11 @@ class Application(QObject):
         if was_running:
             self.controller.start()
             logger.info("Restarting new controller as old one was running.")
+
+        # Attach feedback only after the optional restart above, so reloading a
+        # model does not play a start sound by itself.
+        self.feedback.reset()
+        self.controller.state_changed.connect(self.feedback.on_state_changed)
 
         self.tray_app.update_tray_ui()
         self.controller_reloaded.emit(self.controller)

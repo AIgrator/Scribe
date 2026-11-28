@@ -87,10 +87,12 @@ from scribe.ui.styles import DEFAULT_APP_STYLE
 from scribe.utils import get_data_dir, get_models_path, migrate_data_dir, resource_path
 
 if __name__ == '__main__':
-    # Set AppUserModelID for correct icon display in the Windows taskbar
+    # Set AppUserModelID for correct icon display in the Windows taskbar.
+    # Windows also shows this string as the app name in notification headers,
+    # so it must be the plain product name, not an internal identifier.
     if sys.platform == 'win32':
         import ctypes
-        myappid = 'Scribe.1' # any unique ID
+        myappid = 'Scribe'
         ctypes.windll.shell32.SetCurrentProcessExplicitAppUserModelID(myappid)
 
     # Create QApplication before any Qt widgets!

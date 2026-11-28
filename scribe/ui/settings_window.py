@@ -140,6 +140,8 @@ class SettingsWindow(QDialog):
             'clipboard_settings': self.input_page.get_clipboard_settings(),
             'ui_language': self.system_page.get_ui_language(),
             'transcribe_to_file': self.system_page.get_transcribe_to_file(),
+            'feedback_sound': self.main_page.get_feedback_sound(),
+            'feedback_notifications': self.main_page.get_feedback_notifications(),
         }
         # Get settings from all pages and merge them
         update_dict.update(self.replacements_page.get_settings())

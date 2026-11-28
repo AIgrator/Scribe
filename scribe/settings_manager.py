@@ -71,7 +71,9 @@ class SettingsManager(QObject):
             "theme": "auto",  # Theme for the main window (auto, dark, light)
             "open_on_tray_click": True # Whether to open main window on left click on tray icon
         },
-        "auto_stop_timeout": 0  # Timeout in seconds for auto-stopping listening, 0 = never
+        "auto_stop_timeout": 0,  # Timeout in seconds for auto-stopping listening, 0 = never
+        "feedback_sound": True,  # Play a sound when recording starts and stops
+        "feedback_notifications": True  # Show a tray notification when recording starts and stops
     }
 
     @staticmethod
