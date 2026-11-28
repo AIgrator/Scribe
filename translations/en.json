@@ -34,7 +34,7 @@
     "blocksize_label": "Load:",
     "blocksize_low": "Low",
     "blocksize_medium": "Medium",
-    "busy_loading_model": "Loading model шт RAM, please wait...",
+    "busy_loading_model": "Loading model in RAM, please wait...",
     "cancel": "Cancel",
     "clipboard_delay_ms": "Delay between pastes (ms)",
     "clipboard_delay_ms_hint": "Range: {}–{} ms.",
@@ -232,5 +232,13 @@
     "about_github": "GitHub page:",
     "about_home": "Home page:",
     "about_bugs": "Bugs/Suggestions:",
-    "about_license": "License:"
+    "about_license": "License:",
+    "feedback_sound": "Play a sound when recording starts and stops",
+    "feedback_notifications": "Show tray notifications when recording starts and stops",
+    "feedback_hint": "The sound and the notification make it clear whether recording is on, even when the tray icon is hidden.",
+    "feedback_transcribe_started": "Recording started",
+    "feedback_transcribe_stopped": "Recording stopped",
+    "feedback_command_started": "Command mode started",
+    "feedback_command_stopped": "Command mode stopped",
+    "feedback_group": "Recording feedback"
 }
