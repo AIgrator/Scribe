@@ -23,6 +23,12 @@
 2.  Use `Ctrl` or `Alt` plus a key that exists in every layout (`0`–`9`, `F1`–`F12`).
 3.  In rare cases, running Scribe as an administrator is required for global hotkeys to reach elevated windows.
 
+**Q: I press the hotkey several times, but recording does not stay off.**
+**A:** The mode hotkey is a toggle: the first press stops recording, the next one starts it again. If you press it ten times, the tenth press starts recording again, so the result looks like "it did not turn off". Press the combination **once** and wait a moment. Since version 1.6.2 Scribe can play a sound and show a tray notification on start and stop, so the state is obvious even when the tray icon is hidden.
+
+**Q: Hotkeys stop working when a particular program is in focus.**
+**A:** That program is probably running as administrator. Windows (UIPI) does not deliver keyboard input to a non-elevated low-level keyboard hook while an elevated window has focus, so Scribe cannot see the combination. Start that program without elevation (for example from Explorer rather than from an elevated file manager), or run Scribe as administrator as well. A common cause is a file manager set to "Run as administrator": every program it launches inherits elevation, even if the program itself has no such setting.
+
 **Q: Where are the program settings stored?**
 **A:** In `settings.json` inside the Scribe data folder:
 

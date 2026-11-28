@@ -28,3 +28,4 @@ This tab allows you to configure global hotkeys to control Scribe's main functio
 *   **The next press is never lost:** Hotkey actions run on a separate thread. Starting or stopping the microphone can take a second, but it no longer blocks the keyboard hook, so a slow action cannot swallow the next press.
 *   **Holding a combination** fires it once. Release the keys and press again to trigger it a second time.
 *   **If a hotkey does nothing:** another program may already use the combination. Choose a different one, preferably with `Ctrl` or `Alt` and a key that exists in every layout, such as `0`–`9` or `F1`–`F12`.
+*   **Elevated programs:** while a window running as administrator has focus, Windows does not pass keystrokes to a non-elevated keyboard hook. Start that program without elevation (check that the file manager it was launched from is not elevated either), or run Scribe as administrator.
